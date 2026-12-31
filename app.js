@@ -85,11 +85,38 @@ function setTimePrompt(text) {
   timeInput.disabled = true;
 }
 
+function timeToMinutes(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function hasBookingConflict(date, startTime, duration, bookings) {
+  const start = timeToMinutes(startTime);
+  const end = start + duration;
+  return bookings.some((booking) => {
+    const bookedService = SERVICES[booking.service];
+    if (booking.date !== date || !bookedService) return false;
+    const bookedStart = timeToMinutes(booking.time);
+    const bookedEnd = bookedStart + bookedService.duration;
+    return start < bookedEnd && bookedStart < end;
+  });
+}
+
 function updateTimeOptions() {
   const service = SERVICES[serviceInput.value];
   const selectedDate = dateInput.value;
   if (!service || !selectedDate) {
     setTimePrompt("請先選日期與服務");
+    return;
+  }
+
+  let bookings;
+  try {
+    bookings = readBookings();
+  } catch (error) {
+    setTimePrompt("無法讀取預約資料");
+    showMessage("無法讀取預約資料，請確認瀏覽器儲存空間後重新整理。");
+    console.error("讀取預約資料失敗：", error);
     return;
   }
 
@@ -107,9 +134,12 @@ function updateTimeOptions() {
 
   timeInput.replaceChildren(new Option(options.length ? "請選擇開始時段" : "當日已無可預約時段", ""));
   options.forEach((time) => {
-    const endMinutes = Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) + service.duration;
+    const endMinutes = timeToMinutes(time) + service.duration;
     const endTime = `${String(Math.floor(endMinutes / 60)).padStart(2, "0")}:${String(endMinutes % 60).padStart(2, "0")}`;
-    timeInput.add(new Option(`${time} – ${endTime}`, time));
+    const conflicts = hasBookingConflict(selectedDate, time, service.duration, bookings);
+    const option = new Option(`${time} – ${endTime}${conflicts ? "（已預約）" : ""}`, time);
+    option.disabled = conflicts;
+    timeInput.add(option);
   });
   timeInput.disabled = options.length === 0;
 }
@@ -182,11 +212,13 @@ function renderBookings() {
 
 function isValidFutureBooking(date, time, duration) {
   const [year, month, day] = date.split("-").map(Number);
-  const [hours, minutes] = time.split(":").map(Number);
+  const startMinutes = timeToMinutes(time);
+  const hours = Math.floor(startMinutes / 60);
+  const minutes = startMinutes % 60;
   const start = new Date(year, month - 1, day, hours, minutes);
   return start.getTime() > Date.now() &&
-    hours * 60 + minutes >= 10 * 60 &&
-    hours * 60 + minutes + duration <= 19 * 60;
+    startMinutes >= 10 * 60 &&
+    startMinutes + duration <= 19 * 60;
 }
 
 function showMessage(text) {
@@ -218,6 +250,11 @@ form.addEventListener("submit", (event) => {
 
   try {
     const bookings = readBookings();
+    if (hasBookingConflict(dateInput.value, timeInput.value, service.duration, bookings)) {
+      updateTimeOptions();
+      showMessage("這個時段已被預約，請重新選擇。");
+      return;
+    }
     bookings.push({
       id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       name,
@@ -244,6 +281,7 @@ bookingList.addEventListener("click", (event) => {
     const updatedBookings = bookings.filter((booking) => booking.id !== button.dataset.bookingId);
     saveBookings(updatedBookings);
     renderBookings();
+    if (serviceInput.value && dateInput.value) updateTimeOptions();
   } catch (error) {
     showMessage("取消預約失敗，請確認瀏覽器儲存空間後再試。");
     console.error("取消預約失敗：", error);
