@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf5ef">
+    <meta name="description" content="花漾指尖美甲預約與款式作品展示">
+    <title>花漾指尖｜美甲預約</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="花漾指尖首頁">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>花漾指尖</span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#works">款式作品</a>
+        <a href="#services">服務價目</a>
+        <a href="#booking">線上預約</a>
+        <a href="#my-bookings">我的預約</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE BEAUTY, JUST FOR YOU</p>
+          <h1>讓指尖，綻放<br><span>剛剛好的美好。</span></h1>
+          <p class="hero-description">留一點時間給自己，挑一款喜歡的顏色，讓日常也有值得期待的小小儀式。</p>
+          <a class="button button-primary" href="#booking">預約喜歡的款式 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-flower">✿</div>
+          <div class="hero-note">a moment<br>for yourself</div>
+        </div>
+        <span class="hero-side-note" aria-hidden="true">NAIL STUDIO · TAIPEI</span>
+      </section>
+
+      <section class="section works-section" id="works">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LITTLE INSPIRATION</p>
+            <h2>最近喜歡的款式</h2>
+          </div>
+          <p class="section-note">每一雙手，都值得一點專屬的溫柔。</p>
+        </div>
+        <div class="works-grid" id="works-grid" aria-label="美甲款式作品"></div>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="section services-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SIMPLE & LOVELY</p>
+              <h2>服務與價目</h2>
+            </div>
+            <p class="section-note">細心對待每一個小細節。</p>
+          </div>
+          <div class="service-list">
+            <article class="service-item">
+              <div class="service-number">01</div>
+              <div class="service-description">
+                <h3>單色凝膠</h3>
+                <p>簡約耐看，選一個今天的心情色。</p>
+              </div>
+              <div class="service-meta"><span>60 分鐘</span><strong>NT$ 800</strong></div>
+            </article>
+            <article class="service-item">
+              <div class="service-number">02</div>
+              <div class="service-description">
+                <h3>造型彩繪</h3>
+                <p>為喜歡的靈感，加一點獨特巧思。</p>
+              </div>
+              <div class="service-meta"><span>90 分鐘</span><strong>NT$ 1,200</strong></div>
+            </article>
+            <article class="service-item">
+              <div class="service-number">03</div>
+              <div class="service-description">
+                <h3>卸甲保養</h3>
+                <p>溫柔卸除，讓指尖好好休息。</p>
+              </div>
+              <div class="service-meta"><span>30 分鐘</span><strong>NT$ 400</strong></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="booking">
+        <div class="booking-intro">
+          <p class="eyebrow">YOUR LITTLE ME-TIME</p>
+          <h2>預約一段<br>寵愛自己的時間。</h2>
+          <p>選擇喜歡的服務與方便的時段，我們期待與你相見。</p>
+          <div class="hours-note"><span aria-hidden="true">◷</span><span>營業時間<br><strong>每日 10:00 – 19:00</strong></span></div>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <h3>線上預約</h3>
+          <p class="form-intro">填寫以下資料，為自己保留美好時光。</p>
+          <label for="customer-name">怎麼稱呼你？</label>
+          <input id="customer-name" name="name" type="text" maxlength="40" placeholder="請輸入稱呼" autocomplete="name" required>
+
+          <label for="service">想做什麼服務？</label>
+          <select id="service" name="service" required>
+            <option value="" selected disabled>請選擇服務</option>
+            <option value="single">單色凝膠 · NT$ 800</option>
+            <option value="art">造型彩繪 · NT$ 1,200</option>
+            <option value="care">卸甲保養 · NT$ 400</option>
+          </select>
+
+          <div class="form-row">
+            <div>
+              <label for="booking-date">預約日期</label>
+              <input id="booking-date" name="date" type="date" required>
+            </div>
+            <div>
+              <label for="booking-time">開始時段</label>
+              <select id="booking-time" name="time" required disabled>
+                <option value="" selected>請先選日期與服務</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-hint" id="time-hint">時段每 30 分鐘一個，請選擇可完成服務的時間。</p>
+          <button class="button button-primary submit-button" type="submit">確認預約 <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="section my-bookings-section" id="my-bookings">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PLANS</p>
+            <h2>我的預約</h2>
+          </div>
+          <p class="section-note">已預約的美好時光，都在這裡。</p>
+        </div>
+        <div class="booking-list" id="booking-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span>花漾指尖</span></a>
+      <p>把喜歡的溫柔，留在指尖。</p>
+      <small>課程展示用，非真實店家</small>
+    </footer>
+  </body>
+</html>
